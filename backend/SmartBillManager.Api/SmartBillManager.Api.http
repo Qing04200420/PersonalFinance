@@ -1,0 +1,40 @@
+@host = http://localhost:5000
+
+### Health
+GET {{host}}/api/health
+Accept: application/json
+
+### Accounts and calculated balances
+GET {{host}}/api/accounts
+Accept: application/json
+
+### Create an expense
+POST {{host}}/api/transactions
+Content-Type: application/json
+
+{
+  "accountId": 1,
+  "type": "Expense",
+  "amount": 120,
+  "category": "餐飲",
+  "title": "午餐",
+  "note": "",
+  "occurredAt": "2026-07-15T12:00:00+08:00"
+}
+
+### Create a bill
+POST {{host}}/api/bills
+Content-Type: application/json
+
+{
+  "accountId": 1,
+  "name": "七月電費",
+  "amount": 1680,
+  "category": "帳單",
+  "dueDate": "2026-07-25",
+  "reminderEnabled": true
+}
+
+### Monthly analytics
+GET {{host}}/api/analytics/summary
+Accept: application/json

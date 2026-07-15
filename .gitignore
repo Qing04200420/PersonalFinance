@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.npm-cache/
+.env
+.env.*
+!.env.example
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+.DS_Store

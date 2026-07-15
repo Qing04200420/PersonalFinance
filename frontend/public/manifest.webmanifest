@@ -1,0 +1,13 @@
+{
+  "name": "智慧帳單管家",
+  "short_name": "帳單管家",
+  "description": "帳單、收支與帳戶餘額一站管理",
+  "theme_color": "#176b5b",
+  "background_color": "#f5f7f4",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: smart_bill_manager
+      MYSQL_USER: smartbill
+      MYSQL_PASSWORD: smartbill_dev
+      MYSQL_ROOT_PASSWORD: root_dev_only
+      TZ: Asia/Taipei
+    ports:
+      - "3306:3306"
+    volumes:
+      - smartbill_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot_dev_only"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend/SmartBillManager.Api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: server=db;port=3306;database=smart_bill_manager;user=smartbill;password=smartbill_dev
+      LineMessaging__ChannelAccessToken: ${LINE_CHANNEL_ACCESS_TOKEN:-}
+      LineMessaging__TargetUserId: ${LINE_TARGET_USER_ID:-}
+      Reminder__CheckIntervalMinutes: 60
+      Reminder__DaysBeforeDue: 3
+    ports:
+      - "5000:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  smartbill_mysql:
